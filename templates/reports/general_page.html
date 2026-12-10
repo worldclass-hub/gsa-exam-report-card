@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>EMIFORPHS - Academic Excellence Portal</title>
+  <link rel="icon" type="image/x-icon" href="https://ncctazjcffmpuniwctkz.supabase.co/storage/v1/object/public/user-uploads/new_emilia_logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    
+    /* ==================== ANTI-OVERSCROLL - iOS FIX ==================== */
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #f0f4ff;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      will-change: transform;
+    }
+    
+    .scroll-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: none;
+      background: #f0f4ff;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      will-change: scroll-position;
+    }
+    
+    .scroll-container::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      background: transparent !important;
+    }
+    
+    @supports (-webkit-touch-callout: none) {
+      .scroll-container {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: none;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+      }
+    }
+    
+    .scroll-boundary {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7);
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .scroll-boundary.visible {
+      opacity: 1;
+    }
+    
+    .full-width-footer {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+    }
+    
+    .main-wrapper {
+      width: 100%;
+      min-height: 100%;
+      background: #f0f4ff;
+      padding-bottom: 1px;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.02) 0%, transparent 50%);
+    }
+    
+    /* ==================== PREMIUM HEADER ==================== */
+    .premium-header {
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+    
+    /* ==================== GRADIENT CLASS CARDS ==================== */
+    .class-card-wrapper {
+      position: relative;
+    }
+    
+    .class-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(99, 102, 241, 0.08);
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.04);
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    
+    .class-card:hover {
+      transform: translateY(-6px) scale(1.005);
+      box-shadow: 0 24px 60px rgba(99, 102, 241, 0.08);
+      border-color: rgba(99, 102, 241, 0.12);
+    }
+    
+    .class-card .card-gradient-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      border-radius: 20px;
+    }
+    
+    .class-card:hover .card-gradient-bg {
+      opacity: 1;
+    }
+    
+    .class-card .card-content {
+      padding: 28px 28px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .class-card .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    
+    .class-card .card-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      flex-shrink: 0;
+    }
+    
+    .class-card:hover .card-icon-wrap {
+      transform: scale(1.05);
+    }
+    
+    .class-card .card-icon-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 18px;
+      border: 2px solid rgba(255,255,255,0.2);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .class-card:hover .card-icon-wrap::after {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    
+    .class-card .card-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1e1b4b;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+    
+    .class-card .card-sub {
+      font-size: 13px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    
+    .class-card .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    
+    .class-card .card-desc {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    
+    .class-card .card-meta {
+      display: flex;
+      gap: 24px;
+      padding-top: 16px;
+      border-top: 1.5px solid #f1f5f9;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    
+    .class-card .card-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    
+    .class-card .card-meta-item i {
+      font-size: 14px;
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+    
+    .class-card .card-meta-item .stat-number {
+      color: #1e1b4b;
+      font-weight: 700;
+      font-size: 15px;
+      min-width: 20px;
+      text-align: center;
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 60px;
+    }
+    
+    .class-card .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .class-card .card-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .class-card .card-btn:hover::before {
+      opacity: 1;
+    }
+    
+    .class-card .card-btn i {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+    }
+    
+    .class-card .card-btn:hover i {
+      transform: translateX(6px);
+    }
+    
+    .class-card .card-btn span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .card-premium-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: white;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.25);
+      flex-shrink: 0;
+    }
+    
+    .card-premium-badge i {
+      font-size: 11px;
+    }
+    
+    .class-card-premium {
+      border-color: rgba(139, 92, 246, 0.12);
+      box-shadow: 0 4px 28px rgba(139, 92, 246, 0.05);
+    }
+    
+    .class-card-premium:hover {
+      border-color: rgba(139, 92, 246, 0.2);
+      box-shadow: 0 24px 60px rgba(139, 92, 246, 0.08);
+    }
+    
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 28px;
+    }
+    
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .class-card .card-meta {
+        gap: 16px;
+      }
+      .class-card .card-meta-item .stat-number {
+        max-width: 40px;
+        font-size: 14px;
+      }
+    }
+    
+    /* ==================== STAT CARDS ==================== */
+    .stat-card-gradient {
+      border-radius: 20px;
+      padding: 24px 28px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    
+    .stat-card-gradient::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+    
+    .stat-card-gradient::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+    
+    .stat-card-gradient:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
+    }
+    
+    .stat-card-gradient .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .stat-card-gradient .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.8;
+    }
+    
+    .stat-card-gradient .stat-number {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px;
+    }
+    
+    @media (max-width: 480px) {
+      .stat-card-gradient .stat-number {
+        font-size: 24px;
+        max-width: 80px;
+      }
+    }
+    
+    .stat-card-gradient .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+    
+    .stat-card-gradient .stat-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,255,255,0.1);
+      padding: 3px 12px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+      position: relative;
+      z-index: 2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    
+    .stat-card-gradient:nth-child(1) { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+    .stat-card-gradient:nth-child(2) { background: linear-gradient(135deg, #059669, #10b981); }
+    .stat-card-gradient:nth-child(3) { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+    .stat-card-gradient:nth-child(4) { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    
+    /* ==================== FLOATING BUTTON ==================== */
+    .floating-student-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 9999;
+      background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+      color: white;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 40px rgba(139, 92, 246, 0.35);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      font-size: 26px;
+      flex-shrink: 0;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    
+    .floating-student-btn::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(139, 92, 246, 0.15);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .floating-student-btn:hover::before {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    
+    .floating-student-btn:hover {
+      transform: scale(1.05) translateY(-4px);
+      box-shadow: 0 12px 56px rgba(139, 92, 246, 0.4);
+    }
+    
+    .floating-student-btn .tooltip {
+      position: absolute;
+      bottom: 80px;
+      right: 0;
+      background: rgba(30, 27, 75, 0.95);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    
+    .floating-student-btn:hover .tooltip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .floating-student-btn .tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      right: 28px;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 8px solid rgba(30, 27, 75, 0.95);
+    }
+    
+    .floating-student-btn .pulse-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid rgba(139, 92, 246, 0.2);
+      animation: pulse-ring 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+    
+    .floating-student-btn .pulse-ring:nth-child(2) {
+      animation-delay: 0.8s;
+    }
+    
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    
+    @media (max-width: 768px) {
+      .floating-student-btn {
+        width: 56px;
+        height: 56px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 22px;
+      }
+      .floating-student-btn .tooltip {
+        font-size: 12px;
+        padding: 8px 16px;
+        bottom: 68px;
+        white-space: normal;
+        max-width: 160px;
+        right: -10px;
+      }
+    }
+    
+    /* ==================== GLASS CARD ==================== */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 28px rgba(0, 0, 0, 0.03);
+    }
+    
+    /* ==================== ANIMATIONS ==================== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    
+    .animate-fade-in-up-delay-1 { animation-delay: 0.04s; opacity: 0; }
+    .animate-fade-in-up-delay-2 { animation-delay: 0.08s; opacity: 0; }
+    .animate-fade-in-up-delay-3 { animation-delay: 0.12s; opacity: 0; }
+    .animate-fade-in-up-delay-4 { animation-delay: 0.16s; opacity: 0; }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    /* ==================== SECTION HEADERS ==================== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .section-head .sh-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+      flex-shrink: 0;
+    }
+    
+    .section-head .sh-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1e1b4b;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .section-head .sh-title span {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+    
+    @media (max-width: 640px) {
+      .section-head .sh-title {
+        font-size: 18px;
+        white-space: normal;
+      }
+      .section-head .sh-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+      }
+    }
+    
+    /* ==================== ACTIVITY ITEMS - REDESIGNED ==================== */
+    .activity-item {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      padding: 12px 18px !important;
+      border-radius: 14px !important;
+      transition: all 0.2s ease !important;
+      cursor: pointer !important;
+      background: rgba(255,255,255,0.4) !important;
+      text-decoration: none !important;
+      -webkit-transform: translateZ(0) !important;
+      transform: translateZ(0) !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      overflow: hidden !important;
+      min-height: 52px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    
+    .activity-item:hover {
+      background: rgba(255,255,255,0.85) !important;
+      transform: translateX(4px) !important;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.04) !important;
+    }
+    
+    /* Icon - Fixed size, left side */
+    .activity-item .ai-icon {
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      border-radius: 12px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 16px !important;
+      flex-shrink: 0 !important;
+    }
+    
+    /* Content - Takes remaining space, single line */
+    .activity-item .ai-content {
+      flex: 1 !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      display: flex !important;
+      align-items: center !important;
+      height: 100% !important;
+    }
+    
+    /* Text - Single line with ellipsis */
+    .activity-item .ai-text {
+      font-weight: 600 !important;
+      font-size: 14px !important;
+      color: #1e1b4b !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      display: block !important;
+      width: 100% !important;
+      line-height: 1.4 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    /* Time - Fixed position on the right */
+    .activity-item .ai-time {
+      font-size: 12px !important;
+      color: #94a3b8 !important;
+      font-weight: 500 !important;
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+      margin-left: auto !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+    }
+    
+    .activity-item .ai-time .fa-arrow-right {
+      font-size: 10px !important;
+      opacity: 0.5 !important;
+      transition: all 0.2s ease !important;
+    }
+    
+    .activity-item:hover .ai-time .fa-arrow-right {
+      opacity: 1 !important;
+      transform: translateX(3px) !important;
+      color: #6366f1 !important;
+    }
+    
+    /* ==================== MOBILE RESPONSIVE ==================== */
+    @media (max-width: 640px) {
+      .activity-item {
+        padding: 10px 14px !important;
+        gap: 10px !important;
+        min-height: 46px !important;
+      }
+      .activity-item .ai-icon {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        font-size: 14px !important;
+      }
+      .activity-item .ai-text {
+        font-size: 12px !important;
+      }
+      .activity-item .ai-time {
+        font-size: 10px !important;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .activity-item {
+        padding: 8px 12px !important;
+        gap: 8px !important;
+        min-height: 40px !important;
+      }
+      .activity-item .ai-icon {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        font-size: 12px !important;
+      }
+      .activity-item .ai-text {
+        font-size: 11px !important;
+      }
+      .activity-item .ai-time {
+        font-size: 9px !important;
+      }
+      .activity-item .ai-time .fa-arrow-right {
+        font-size: 8px !important;
+      }
+    }
+    
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 640px) {
+      .class-card .card-content {
+        padding: 20px 20px 18px;
+      }
+      .class-card {
+        min-height: 280px;
+      }
+      .stat-card-gradient .stat-number {
+        font-size: 26px;
+      }
+    }
+    
+    /* ==================== BROADSHEET CLASS BADGE ==================== */
+    .broadsheet-class-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 12px;
+      transition: all 0.2s ease;
+      border: 2px solid transparent;
+      text-decoration: none;
+      min-width: 0;
+      flex-shrink: 1;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+    
+    .broadsheet-class-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    
+    .broadsheet-class-badge i {
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+    
+    .broadsheet-class-badge .class-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 40px;
+    }
+    
+    .broadsheet-class-badge .student-count {
+      background: rgba(255,255,255,0.3);
+      padding: 0px 6px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 18px;
+      text-align: center;
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 40px;
+    }
+    
+    @media (max-width: 480px) {
+      .broadsheet-class-badge {
+        padding: 4px 8px;
+        font-size: 10px;
+        gap: 4px;
+      }
+      .broadsheet-class-badge .class-name {
+        max-width: 30px;
+        font-size: 9px;
+      }
+      .broadsheet-class-badge .student-count {
+        font-size: 9px;
+        min-width: 14px;
+        max-width: 30px;
+        padding: 0px 4px;
+      }
+      .broadsheet-class-badge i {
+        font-size: 10px;
+      }
+    }
+    
+    @media (max-width: 380px) {
+      .broadsheet-class-badge .class-name {
+        display: none;
+      }
+      .broadsheet-class-badge {
+        justify-content: center;
+      }
+    }
+    
+    .stat-number-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      max-width: 60px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    
+    .stat-number-container.large {
+      max-width: 120px;
+    }
+    
+    @media (max-width: 480px) {
+      .stat-number-container {
+        max-width: 40px;
+      }
+      .stat-number-container.large {
+        max-width: 80px;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .header-user-avatar {
+        display: none !important;
+      }
+      .header-user-text {
+        display: none !important;
+      }
+      .header-dashboard-text {
+        display: none !important;
+      }
+      .header-signout-text {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="no-overscroll">
+
+  <!-- Scroll Boundary -->
+  <div id="scrollBoundary" class="scroll-boundary"></div>
+  
+  <!-- Scroll Container -->
+  <div class="scroll-container" id="scrollContainer">
+    <div class="main-wrapper">
+
+      <!-- ===== HEADER ===== -->
+      <header class="premium-header sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between flex-wrap gap-3">
+          <!-- Brand -->
+          <div class="flex items-center gap-3">
+            <div class="relative">
+              <img src="https://ncctazjcffmpuniwctkz.supabase.co/storage/v1/object/public/user-uploads/new_emilia_logo.png" alt="EMIFORPHS" class="w-11 h-11 rounded-full object-cover border-2 border-indigo-200 shadow-sm" />
+              <div class="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-emerald-400 rounded-full border-2 border-white"></div>
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-indigo-950">EMIFORPHS</h1>
+              <p class="text-xs sm:text-sm text-slate-400 font-medium -mt-0.5">High School · Academic Excellence</p>
+            </div>
+          </div>
+          
+          <!-- Actions -->
+          <div class="flex items-center gap-2 sm:gap-4">
+            <a href="/admin/" class="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-2 sm:px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-md shadow-indigo-200">
+              <i class="fas fa-tachometer-alt"></i>
+              <span class="header-dashboard-text hidden sm:inline">Admin Dashboard</span>
+            </a>
+            
+            <div class="header-user-avatar hidden sm:flex items-center gap-1 sm:gap-2">
+              <div class="w-8 h-8 sm:w-9 sm:h-9 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-700 shadow-sm ring-2 ring-white">
+                <i class="fas fa-user text-xs sm:text-sm"></i>
+              </div>
+            </div>
+            
+            <a href="{% url 'staff_logout' %}" class="flex items-center justify-center gap-1.5 sm:gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 px-2 sm:px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300">
+              <i class="fas fa-sign-out-alt"></i>
+              <span class="header-signout-text hidden sm:inline">Sign Out</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== MAIN ===== -->
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-12">
+
+        <!-- Hero -->
+        <div class="mb-12 animate-fade-in-up">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-3 mb-2">
+                <span class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-full text-sm font-semibold">
+                  <i class="fas fa-sparkles"></i> Next-Gen Education
+                </span>
+              </div>
+              <h2 class="text-4xl sm:text-5xl font-extrabold text-indigo-950 tracking-tight leading-tight">
+                Academic <span class="text-indigo-600">Intelligence</span>
+              </h2>
+              <p class="text-slate-500 text-lg mt-1">Enterprise-grade academic management &amp; reporting platform</p>
+            </div>
+            <div class="flex items-center gap-3 animate-float">
+              <span class="inline-flex items-center gap-2 bg-white/80 text-indigo-700 px-5 py-2.5 rounded-full text-sm font-semibold border border-indigo-200/50 shadow-sm">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                Live · System Online
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-12">
+          <div class="stat-card-gradient animate-fade-in-up animate-fade-in-up-delay-1">
+            <div class="stat-top">
+              <div>
+                <p class="stat-label">Total Students</p>
+                <p class="stat-number" id="totalStudentsStat">0</p>
+              </div>
+              <div class="stat-icon"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="stat-change"><i class="fas fa-arrow-up"></i> <span id="totalStudentChange">0</span>% increase</div>
+          </div>
+          
+          <div class="stat-card-gradient animate-fade-in-up animate-fade-in-up-delay-2">
+            <div class="stat-top">
+              <div>
+                <p class="stat-label">Active Classes</p>
+                <p class="stat-number">6</p>
+              </div>
+              <div class="stat-icon"><i class="fas fa-chalkboard"></i></div>
+            </div>
+            <div class="stat-change"><i class="fas fa-check-circle"></i> All active</div>
+          </div>
+          
+          <div class="stat-card-gradient animate-fade-in-up animate-fade-in-up-delay-3">
+            <div class="stat-top">
+              <div>
+                <p class="stat-label">Report Cards</p>
+                <p class="stat-number" id="totalReportsStat">0</p>
+              </div>
+              <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+            </div>
+            <div class="stat-change"><i class="fas fa-sync-alt"></i> <span id="todayReportsStat">0</span> today</div>
+          </div>
+          
+          <div class="stat-card-gradient animate-fade-in-up animate-fade-in-up-delay-4">
+            <div class="stat-top">
+              <div>
+                <p class="stat-label">Performance</p>
+                <p class="stat-number">96.5%</p>
+              </div>
+              <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+            </div>
+            <div class="stat-change"><i class="fas fa-trophy"></i> Excellence</div>
+          </div>
+        </div>
+
+        <!-- ===== SENIOR SECONDARY ===== -->
+        <div class="mb-14">
+          <div class="section-head animate-fade-in-up">
+            <div class="sh-icon" style="background: linear-gradient(135deg, #4f46e5, #6366f1);"><i class="fas fa-user-graduate"></i></div>
+            <h3 class="sh-title">Senior Secondary <span>Report Cards</span></h3>
+          </div>
+          
+          <div class="dashboard-grid">
+            <!-- SS1 Card -->
+            <div class="class-card-wrapper animate-fade-in-up animate-fade-in-up-delay-1" data-class="SS1">
+              <div class="class-card">
+                <div class="card-gradient-bg" style="background: linear-gradient(135deg, rgba(99,102,241,0.04), rgba(139,92,246,0.04));"></div>
+                <div class="card-content">
+                  <div class="card-top-row">
+                    <div class="card-icon-wrap" style="background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: #4f46e5;">
+                      <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <span class="card-badge" style="background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: #4f46e5;">
+                      <i class="fas fa-arrow-up"></i> Level 1
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="card-title">SS1</h4>
+                    <p class="card-sub">Senior Secondary 1</p>
+                  </div>
+                  <p class="card-desc mt-2">Complete academic performance with detailed subject analysis and progress tracking.</p>
+                  <div class="card-meta">
+                    <span class="card-meta-item"><i class="fas fa-book"></i> <span class="stat-number-container" id="ss1-subject-count">0</span> Subjects</span>
+                    <span class="card-meta-item"><i class="fas fa-users"></i> <span class="stat-number-container" id="ss1-report-count">0</span> Students</span>
+                  </div>
+                  <a href="{% url 'ss1_exam_result' %}" class="card-btn" style="background: linear-gradient(135deg, #4f46e5, #6366f1); box-shadow: 0 4px 24px rgba(79, 70, 229, 0.2);">
+                    <span>Generate Report</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- SS2 Card -->
+            <div class="class-card-wrapper animate-fade-in-up animate-fade-in-up-delay-2" data-class="SS2">
+              <div class="class-card">
+                <div class="card-gradient-bg" style="background: linear-gradient(135deg, rgba(5,150,105,0.04), rgba(16,185,129,0.04));"></div>
+                <div class="card-content">
+                  <div class="card-top-row">
+                    <div class="card-icon-wrap" style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669;">
+                      <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <span class="card-badge" style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669;">
+                      <i class="fas fa-arrow-up"></i> Level 2
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="card-title">SS2</h4>
+                    <p class="card-sub">Senior Secondary 2</p>
+                  </div>
+                  <p class="card-desc mt-2">Comprehensive evaluation with WAEC/NECO preparation metrics and insights.</p>
+                  <div class="card-meta">
+                    <span class="card-meta-item"><i class="fas fa-book"></i> <span class="stat-number-container" id="ss2-subject-count">0</span> Subjects</span>
+                    <span class="card-meta-item"><i class="fas fa-users"></i> <span class="stat-number-container" id="ss2-report-count">0</span> Students</span>
+                  </div>
+                  <a href="{% url 'ss2_exam_result' %}" class="card-btn" style="background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 4px 24px rgba(5, 150, 105, 0.2);">
+                    <span>Generate Report</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- SS3 Card -->
+            <div class="class-card-wrapper animate-fade-in-up animate-fade-in-up-delay-3" data-class="SS3">
+              <div class="class-card class-card-premium">
+                <div class="card-gradient-bg" style="background: linear-gradient(135deg, rgba(139,92,246,0.06), rgba(109,40,217,0.06));"></div>
+                <div class="card-premium-badge" style="position: absolute; top: 20px; right: 20px; z-index: 3;">
+                  <i class="fas fa-crown"></i> Premium
+                </div>
+                <div class="card-content">
+                  <div class="card-top-row">
+                    <div class="card-icon-wrap" style="background: linear-gradient(135deg, #f5f3ff, #ede9fe); color: #7c3aed;">
+                      <i class="fas fa-user-graduate"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 class="card-title">SS3</h4>
+                    <p class="card-sub">Senior Secondary 3</p>
+                  </div>
+                  <p class="card-desc mt-2">Final year comprehensive report with university admission predictions and career guidance.</p>
+                  <div class="card-meta">
+                    <span class="card-meta-item"><i class="fas fa-book"></i> <span class="stat-number-container" id="ss3-subject-count">0</span> Subjects</span>
+                    <span class="card-meta-item"><i class="fas fa-users"></i> <span class="stat-number-container" id="ss3-report-count">0</span> Students</span>
+                  </div>
+                  <a href="{% url 'ss3_exam_result' %}" class="card-btn" style="background: linear-gradient(135deg, #7c3aed, #8b5cf6); box-shadow: 0 4px 24px rgba(124, 58, 237, 0.25);">
+                    <span>Generate Report</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== JUNIOR SECONDARY ===== -->
+        <div class="mb-14">
+          <div class="section-head animate-fade-in-up">
+            <div class="sh-icon" style="background: linear-gradient(135deg, #ea580c, #f97316);"><i class="fas fa-user-friends"></i></div>
+            <h3 class="sh-title">Junior Secondary <span>Report Cards</span></h3>
+          </div>
+          
+          <div class="dashboard-grid">
+            <!-- JSS1 Card -->
+            <div class="class-card-wrapper animate-fade-in-up animate-fade-in-up-delay-1" data-class="JSS1">
+              <div class="class-card">
+                <div class="card-gradient-bg" style="background: linear-gradient(135deg, rgba(234,88,12,0.04), rgba(249,115,22,0.04));"></div>
+                <div class="card-content">
+                  <div class="card-top-row">
+                    <div class="card-icon-wrap" style="background: linear-gradient(135deg, #fff7ed, #ffedd5); color: #ea580c;">
+                      <i class="fas fa-user-friends"></i>
+                    </div>
+                    <span class="card-badge" style="background: linear-gradient(135deg, #fff7ed, #ffedd5); color: #ea580c;">
+                      <i class="fas fa-seedling"></i> Foundation
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="card-title">JSS1</h4>
+                    <p class="card-sub">Junior Secondary 1</p>
+                  </div>
+                  <p class="card-desc mt-2">Foundational skills assessment with basic subject evaluation and behavioral tracking.</p>
+                  <div class="card-meta">
+                    <span class="card-meta-item"><i class="fas fa-book"></i> <span class="stat-number-container" id="jss1-subject-count">0</span> Subjects</span>
+                    <span class="card-meta-item"><i class="fas fa-users"></i> <span class="stat-number-container" id="jss1-report-count">0</span> Students</span>
+                  </div>
+                  <a href="{% url 'jss1_exam_result' %}" class="card-btn" style="background: linear-gradient(135deg, #ea580c, #f97316); box-shadow: 0 4px 24px rgba(234, 88, 12, 0.2);">
+                    <span>Generate Report</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- JSS2 Card -->
+            <div class="class-card-wrapper animate-fade-in-up animate-fade-in-up-delay-2" data-class="JSS2">
+              <div class="class-card">
+                <div class="card-gradient-bg" style="background: linear-gradient(135deg, rgba(217,119,6,0.04), rgba(245,158,11,0.04));"></div>
+                <div class="card-content">
+                  <div class="card-top-row">
+                    <div class="card-icon-wrap" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); color: #d97706;">
+                      <i class="fas fa-user-friends"></i>
+                    </div>
+                    <span class="card-badge" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); color: #d97706;">
+                      <i class="fas fa-chart-line"></i> Intermediate
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="card-title">JSS2</h4>
+                    <p class="card-sub">Junior Secondary 2</p>
+                  </div>
+                  <p class="card-desc mt-2">Intermediate academic evaluation with skill development tracking and progress analysis.</p>
+                  <div class="card-meta">
+                    <span class="card-meta-item"><i class="fas fa-book"></i> <span class="stat-number-container" id="jss2-subject-count">0</span> Subjects</span>
+                    <span class="card-meta-item"><i class="fas fa-users"></i> <span class="stat-number-container" id="jss2-report-count">0</span> Students</span>
+                  </div>
+                  <a href="{% url 'jss2_exam_result' %}" class="card-btn" style="background: linear-gradient(135deg, #d97706, #f59e0b); box-shadow: 0 4px 24px rgba(217, 119, 6, 0.2);">
+                    <span>Generate Report</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- JSS3 Card -->
+            <div class="class-card-wrapper animate-fade-in-up animate-fade-in-up-delay-3" data-class="JSS3">
+              <div class="class-card">
+                <div class="card-gradient-bg" style="background: linear-gradient(135deg, rgba(220,38,38,0.04), rgba(239,68,68,0.04));"></div>
+                <div class="card-content">
+                  <div class="card-top-row">
+                    <div class="card-icon-wrap" style="background: linear-gradient(135deg, #fef2f2, #fee2e2); color: #dc2626;">
+                      <i class="fas fa-user-friends"></i>
+                    </div>
+                    <span class="card-badge" style="background: linear-gradient(135deg, #fef2f2, #fee2e2); color: #dc2626;">
+                      <i class="fas fa-flag-checkered"></i> Final
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="card-title">JSS3</h4>
+                    <p class="card-sub">Junior Secondary 3</p>
+                  </div>
+                  <p class="card-desc mt-2">Final junior evaluation with comprehensive skill assessment and transition preparation.</p>
+                  <div class="card-meta">
+                    <span class="card-meta-item"><i class="fas fa-book"></i> <span class="stat-number-container" id="jss3-subject-count">0</span> Subjects</span>
+                    <span class="card-meta-item"><i class="fas fa-users"></i> <span class="stat-number-container" id="jss3-report-count">0</span> Students</span>
+                  </div>
+                  <a href="{% url 'jss3_exam_result' %}" class="card-btn" style="background: linear-gradient(135deg, #dc2626, #ef4444); box-shadow: 0 4px 24px rgba(220, 38, 38, 0.2);">
+                    <span>Generate Report</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== BROADSHEET SECTION ===== -->
+        <div class="glass-card rounded-2xl overflow-hidden mb-10 animate-fade-in-up">
+          <div class="bg-gradient-to-r from-indigo-900 to-purple-900 p-7 text-white">
+            <div class="flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <h3 class="text-2xl font-extrabold">Class Broadsheets</h3>
+                <p class="text-indigo-200 text-sm mt-0.5 font-medium">Comprehensive class performance analysis &amp; ranking</p>
+              </div>
+              <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-chart-bar text-2xl"></i>
+              </div>
+            </div>
+          </div>
+          <div class="p-7 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h4 class="font-bold text-indigo-950 mb-4 text-lg">📊 Broadsheet Features</h4>
+              <ul class="space-y-3.5">
+                <li class="flex items-center gap-3.5">
+                  <span class="w-8 h-8 bg-indigo-50 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-chart-line text-indigo-600"></i></span>
+                  <span class="text-slate-700 font-medium">Class ranking &amp; performance analysis</span>
+                </li>
+                <li class="flex items-center gap-3.5">
+                  <span class="w-8 h-8 bg-indigo-50 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-book-open text-indigo-600"></i></span>
+                  <span class="text-slate-700 font-medium">Subject-wise performance breakdown</span>
+                </li>
+                <li class="flex items-center gap-3.5">
+                  <span class="w-8 h-8 bg-indigo-50 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-exchange-alt text-indigo-600"></i></span>
+                  <span class="text-slate-700 font-medium">Comparative analysis with previous terms</span>
+                </li>
+                <li class="flex items-center gap-3.5">
+                  <span class="w-8 h-8 bg-indigo-50 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-file-export text-indigo-600"></i></span>
+                  <span class="text-slate-700 font-medium">Export to PDF &amp; Excel formats</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-indigo-950 mb-4 text-lg">🚀 Quick Generate</h4>
+              <div class="grid grid-cols-3 gap-2.5">
+                <a href="{% url 'staff_broadsheet' %}" class="broadsheet-class-badge" style="background: linear-gradient(135deg, #fff7ed, #ffedd5); color: #ea580c; border-color: rgba(234,88,12,0.15);">
+                  <i class="fas fa-user-friends"></i>
+                  <span class="class-name">JSS1</span>
+                  <span class="student-count" id="broadsheet-jss1-count">0</span>
+                </a>
+                <a href="{% url 'staff_broadsheet' %}" class="broadsheet-class-badge" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); color: #d97706; border-color: rgba(217,119,6,0.15);">
+                  <i class="fas fa-user-friends"></i>
+                  <span class="class-name">JSS2</span>
+                  <span class="student-count" id="broadsheet-jss2-count">0</span>
+                </a>
+                <a href="{% url 'staff_broadsheet' %}" class="broadsheet-class-badge" style="background: linear-gradient(135deg, #fef2f2, #fee2e2); color: #dc2626; border-color: rgba(220,38,38,0.15);">
+                  <i class="fas fa-user-friends"></i>
+                  <span class="class-name">JSS3</span>
+                  <span class="student-count" id="broadsheet-jss3-count">0</span>
+                </a>
+                <a href="{% url 'staff_broadsheet' %}" class="broadsheet-class-badge" style="background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: #4f46e5; border-color: rgba(79,70,229,0.15);">
+                  <i class="fas fa-user-graduate"></i>
+                  <span class="class-name">SS1</span>
+                  <span class="student-count" id="broadsheet-ss1-count">0</span>
+                </a>
+                <a href="{% url 'staff_broadsheet' %}" class="broadsheet-class-badge" style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; border-color: rgba(5,150,105,0.15);">
+                  <i class="fas fa-user-graduate"></i>
+                  <span class="class-name">SS2</span>
+                  <span class="student-count" id="broadsheet-ss2-count">0</span>
+                </a>
+                <a href="{% url 'staff_broadsheet' %}" class="broadsheet-class-badge" style="background: linear-gradient(135deg, #f5f3ff, #ede9fe); color: #7c3aed; border-color: rgba(124,58,237,0.15);">
+                  <i class="fas fa-user-graduate"></i>
+                  <span class="class-name">SS3</span>
+                  <span class="student-count" id="broadsheet-ss3-count">0</span>
+                </a>
+              </div>
+              <div class="mt-4 text-xs text-slate-400 text-center">
+                <i class="fas fa-users"></i> Real-time student counts from saved reports
+              </div>
+              <a href="{% url 'staff_broadsheet' %}" class="mt-4 flex items-center justify-center w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-xl font-bold transition-all text-sm shadow-md hover:shadow-lg">
+                <span>📈 Access Full Broadsheet Portal</span>
+                <i class="fas fa-arrow-right ml-2.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== RECENT ACTIVITY - CLICKABLE ===== -->
+        <div class="glass-card rounded-2xl p-6 animate-fade-in-up">
+          <h3 class="text-xl font-extrabold text-indigo-950 mb-5 flex items-center gap-2.5">
+            <i class="fas fa-clock text-indigo-500"></i> Recent Activity
+          </h3>
+          <div id="recentActivityContainer" class="space-y-2.5">
+            <div class="text-center py-8 text-slate-400">No recent activity. Start generating report cards!</div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ===== FOOTER ===== -->
+      <footer class="full-width-footer text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="md:col-span-2">
+              <div class="flex items-center gap-3 mb-4">
+                <img src="https://ncctazjcffmpuniwctkz.supabase.co/storage/v1/object/public/user-uploads/new_emilia_logo.png" alt="EMIFORPHS" class="h-12 w-12 rounded-full border-2 border-white/10" />
+                <h3 class="text-2xl font-extrabold">EMIFORPHS</h3>
+              </div>
+              <p class="text-indigo-200 max-w-md text-sm leading-relaxed">Dedicated to academic excellence and innovative educational management for modern institutions worldwide.</p>
+              <div class="flex gap-3 mt-5">
+                <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-all"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-all"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-all"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-all"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+              <ul class="space-y-3 text-sm">
+                <li><a href="/admin/" class="text-indigo-200 hover:text-white transition flex items-center gap-2.5"><i class="fas fa-tachometer-alt text-indigo-400 w-4"></i> Admin Dashboard</a></li>
+                <li><a href="{% url 'about_us' %}" class="text-indigo-200 hover:text-white transition flex items-center gap-2.5"><i class="fas fa-info-circle text-indigo-400 w-4"></i> About Us</a></li>
+                <li><a href="{% url 'academic_calendar' %}" class="text-indigo-200 hover:text-white transition flex items-center gap-2.5"><i class="fas fa-calendar-alt text-indigo-400 w-4"></i> Academic Calendar</a></li>
+                <li><a href="{% url 'staff_logout' %}" class="text-indigo-200 hover:text-white transition flex items-center gap-2.5"><i class="fas fa-sign-out-alt text-indigo-400 w-4"></i> Sign Out</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold mb-4">Contact</h4>
+              <ul class="space-y-3 text-sm">
+                <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt text-indigo-400 mt-0.5"></i><span class="text-indigo-200">2, Olasupo Ave, Oke-Agbo, Ojo, Lagos</span></li>
+                <li class="flex items-center gap-3"><i class="fas fa-phone text-indigo-400"></i><span class="text-indigo-200">+234 803 339 1900</span></li>
+                <li class="flex items-center gap-3"><i class="fas fa-envelope text-indigo-400"></i><span class="text-indigo-200">emiliaforemost@gmail.com</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="border-t border-white/5 mt-10 pt-6 text-center text-indigo-300/50 text-sm">&copy; 2025 EMIFORPHS High School. All rights reserved.</div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ===== FLOATING BUTTON ===== -->
+  <a href="{% url 'Student_id_maker' %}" class="floating-student-btn" aria-label="Create Student ID">
+    <span class="pulse-ring"></span>
+    <span class="pulse-ring"></span>
+    <i class="fas fa-id-card"></i>
+    <span class="tooltip">📝 Create Student ID</span>
+  </a>
+
+  <script>
+    // ==================== IOS OVERSCROLL FIX ====================
+    function setupScrollManagement() {
+      const scrollContainer = document.getElementById('scrollContainer');
+      
+      if ('ontouchstart' in window) {
+        scrollContainer.style.WebkitOverflowScrolling = 'touch';
+        let touchStartY = 0;
+        
+        document.addEventListener('touchstart', function(e) {
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        
+        document.addEventListener('touchmove', function(e) {
+          const container = document.getElementById('scrollContainer');
+          if (!container) return;
+          
+          const touchY = e.touches[0].clientY;
+          const direction = touchY - touchStartY;
+          const scrollTop = container.scrollTop;
+          const scrollHeight = container.scrollHeight;
+          const clientHeight = container.clientHeight;
+          
+          if (scrollTop <= 0 && direction > 0) {
+            e.preventDefault();
+            container.scrollTop = 0;
+            return;
+          }
+          
+          if (scrollTop + clientHeight >= scrollHeight - 1 && direction < 0) {
+            e.preventDefault();
+            container.scrollTop = scrollHeight - clientHeight;
+            return;
+          }
+          
+          touchStartY = touchY;
+        }, { passive: false });
+      }
+      
+      scrollContainer.addEventListener('scroll', function() {
+        const distanceFromBottom = this.scrollHeight - (this.scrollTop + this.clientHeight);
+        const boundary = document.getElementById('scrollBoundary');
+        if (distanceFromBottom <= 50 && distanceFromBottom > 0) {
+          boundary.classList.add('visible');
+        } else {
+          boundary.classList.remove('visible');
+        }
+      });
+    }
+
+    // ==================== CLASS DATA ANALYTICS ====================
+    const CLASS_STORAGE_KEYS = {
+      'JSS1': 'savedReports_JSS1',
+      'JSS2': 'savedReports_JSS2',
+      'JSS3': 'savedReports_JSS3',
+      'SS1': 'savedReports_SS1',
+      'SS2': 'savedReports_SS2',
+      'SS3': 'savedReports_SS3'
+    };
+
+    const CLASS_NAMES = {
+      'JSS1': 'JSS 1',
+      'JSS2': 'JSS 2',
+      'JSS3': 'JSS 3',
+      'SS1': 'SS 1',
+      'SS2': 'SS 2',
+      'SS3': 'SS 3'
+    };
+
+    const CLASS_URL_MAP = {
+      'JSS1': '/staff/jss1_exam_result_view',
+      'JSS2': '/staff/jss2_exam_result_view',
+      'JSS3': '/staff/jss3_exam_result_view',
+      'SS1': '/staff/ss1_exam_result_view',
+      'SS2': '/staff/ss2_exam_result_view',
+      'SS3': '/staff/ss3_exam_result_view'
+    };
+
+    function getClassReports(className) {
+      const key = CLASS_STORAGE_KEYS[className];
+      if (!key) return [];
+      try {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function getClassSubjectCount(className) {
+      const reports = getClassReports(className);
+      if (reports.length === 0) return 0;
+      const firstReport = reports[0];
+      if (firstReport && firstReport.data && firstReport.data.subjects) {
+        return firstReport.data.subjects.length || 0;
+      }
+      return 0;
+    }
+
+    function getClassStudentCount(className) {
+      const reports = getClassReports(className);
+      const uniqueStudents = new Set();
+      reports.forEach(report => {
+        if (report.data && report.data.studentName) {
+          uniqueStudents.add(report.data.studentName.trim().toUpperCase());
+        }
+      });
+      return uniqueStudents.size;
+    }
+
+    function getTotalReportsAcrossAllClasses() {
+      let total = 0;
+      Object.keys(CLASS_STORAGE_KEYS).forEach(className => {
+        total += getClassReports(className).length;
+      });
+      return total;
+    }
+
+    function getTotalStudentsAcrossAllClasses() {
+      let total = 0;
+      Object.keys(CLASS_STORAGE_KEYS).forEach(className => {
+        total += getClassStudentCount(className);
+      });
+      return total;
+    }
+
+    function getTodayReports() {
+      const today = new Date().toDateString();
+      let count = 0;
+      Object.keys(CLASS_STORAGE_KEYS).forEach(className => {
+        const reports = getClassReports(className);
+        reports.forEach(report => {
+          if (report.date) {
+            const reportDate = new Date(report.date);
+            if (reportDate.toDateString() === today) {
+              count++;
+            }
+          }
+        });
+      });
+      return count;
+    }
+
+    function formatTimeAgo(dateStr) {
+      try {
+        const date = new Date(dateStr);
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+        if (diffMins < 1) return 'Just now';
+        if (diffMins < 60) return `${diffMins}m ago`;
+        if (diffHours < 24) return `${diffHours}h ago`;
+        if (diffDays < 7) return `${diffDays}d ago`;
+        return date.toLocaleDateString();
+      } catch (e) {
+        return 'Recently';
+      }
+    }
+
+    // ==================== RECENT ACTIVITY - COMPLETELY REDESIGNED ====================
+    function getAllRecentActivity(limit = 5) {
+      const activities = [];
+      Object.keys(CLASS_STORAGE_KEYS).forEach(className => {
+        const reports = getClassReports(className);
+        reports.forEach(report => {
+          if (report.data && report.data.studentName) {
+            activities.push({
+              className: CLASS_NAMES[className] || className,
+              classKey: className,
+              studentName: report.data.studentName,
+              studentId: report.data.studentId || '',
+              date: report.date || 'Unknown',
+              timestamp: report.data.savedAt || new Date().toISOString(),
+              reportId: report.id
+            });
+          }
+        });
+      });
+      activities.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      return activities.slice(0, limit);
+    }
+
+    function updateRecentActivity() {
+      const container = document.getElementById('recentActivityContainer');
+      const activities = getAllRecentActivity(5);
+      
+      if (activities.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-slate-400">No recent activity. Start generating report cards!</div>
+        `;
+        return;
+      }
+      
+      const colorMap = {
+        'JSS 1': { bg: 'bg-orange-50', text: 'text-orange-600', icon: 'fa-user-friends' },
+        'JSS 2': { bg: 'bg-amber-50', text: 'text-amber-600', icon: 'fa-user-friends' },
+        'JSS 3': { bg: 'bg-red-50', text: 'text-red-600', icon: 'fa-user-friends' },
+        'SS 1': { bg: 'bg-blue-50', text: 'text-blue-600', icon: 'fa-user-graduate' },
+        'SS 2': { bg: 'bg-emerald-50', text: 'text-emerald-600', icon: 'fa-user-graduate' },
+        'SS 3': { bg: 'bg-purple-50', text: 'text-purple-600', icon: 'fa-user-graduate' }
+      };
+      
+      container.innerHTML = activities.map(activity => {
+        const colors = colorMap[activity.className] || { bg: 'bg-gray-50', text: 'text-gray-600', icon: 'fa-user' };
+        const baseUrl = CLASS_URL_MAP[activity.classKey] || '#';
+        const url = baseUrl + '?load=' + encodeURIComponent(activity.reportId) + 
+                    '&student=' + encodeURIComponent(activity.studentName);
+        
+        // Build the display text - ALL IN ONE LINE
+        let displayText = activity.className + ' · ' + activity.studentName;
+        if (activity.studentId) {
+          displayText += ' · 🆔 ' + activity.studentId;
+        }
+        const timeAgo = formatTimeAgo(activity.timestamp);
+        
+        return `
+          <a href="${url}" class="activity-item">
+            <div class="ai-icon ${colors.bg} ${colors.text}"><i class="fas ${colors.icon}"></i></div>
+            <div class="ai-content">
+              <span class="ai-text">${displayText}</span>
+            </div>
+            <span class="ai-time">${timeAgo} <i class="fas fa-arrow-right"></i></span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // ==================== UPDATE DASHBOARD ====================
+    function updateDashboardStats() {
+      const totalStudents = getTotalStudentsAcrossAllClasses();
+      document.getElementById('totalStudentsStat').textContent = totalStudents;
+      document.getElementById('totalStudentChange').textContent = totalStudents > 0 ? Math.round(totalStudents / 5) : 0;
+      
+      const totalReports = getTotalReportsAcrossAllClasses();
+      document.getElementById('totalReportsStat').textContent = totalReports;
+      document.getElementById('todayReportsStat').textContent = getTodayReports();
+      
+      const classNames = ['JSS1', 'JSS2', 'JSS3', 'SS1', 'SS2', 'SS3'];
+      classNames.forEach(className => {
+        const subjectCount = getClassSubjectCount(className);
+        const studentCount = getClassStudentCount(className);
+        
+        const subjectEl = document.getElementById(`${className.toLowerCase()}-subject-count`);
+        const reportEl = document.getElementById(`${className.toLowerCase()}-report-count`);
+        
+        if (subjectEl) {
+          subjectEl.textContent = subjectCount > 0 ? subjectCount : '0';
+        }
+        if (reportEl) {
+          reportEl.textContent = studentCount > 0 ? studentCount : '0';
+        }
+        
+        const broadsheetEl = document.getElementById(`broadsheet-${className.toLowerCase()}-count`);
+        if (broadsheetEl) {
+          broadsheetEl.textContent = studentCount > 0 ? studentCount : '0';
+        }
+      });
+      
+      updateRecentActivity();
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', function() {
+      setupScrollManagement();
+      
+      setTimeout(() => {
+        updateDashboardStats();
+      }, 300);
+      
+      window.addEventListener('storage', function(e) {
+        if (e.key && e.key.startsWith('savedReports_')) {
+          setTimeout(() => {
+            updateDashboardStats();
+          }, 500);
+        }
+      });
+      
+      document.querySelectorAll('a[href*="staff_logout"]').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          if (!confirm('Are you sure you want to sign out?')) {
+            e.preventDefault();
+          }
+        });
+      });
+    });
+
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) {
+        setTimeout(() => {
+          updateDashboardStats();
+        }, 500);
+      }
+    });
+  </script>
+</body>
+</html>
