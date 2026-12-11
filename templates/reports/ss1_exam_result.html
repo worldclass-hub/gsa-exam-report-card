@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GSA Report Card Maker - SS 1 (Enhanced with Signature Library)</title>
-  <!-- Favicon - GSA Logo -->
-  <link rel="icon" type="image/x-icon" href="https://ncctazjcffmpuniwctkz.supabase.co/storage/v1/object/public/user-uploads/F76911D2-789D-4E6B-B22F-8107060EE1A6.png">
+  <title>GSA Report Card Maker - SS 1</title>
+  <!-- GSA Official Favicon -->
+  <link rel="icon" type="image/png" href="https://ncctazjcffmpuniwctkz.supabase.co/storage/v1/object/public/user-uploads/F76911D2-789D-4E6B-B22F-8107060EE1A6.png">
 
   <script src="https://cdn.tailwindcss.com"></script>
   
@@ -264,8 +264,8 @@
     /* WATERMARK STYLES - FOR BOTH WEB AND PRINT */
     #table-body {
         position: relative;
-        min-height: 500px !important;
-        height: 500px !important;
+        min-height: 324px !important;
+        height: 324px !important;
         display: table-row-group !important;
     }
 
@@ -276,8 +276,8 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        width: 450px;
-        height: 450px;
+        width: 550px;
+        height: 550px;
         background-image: url('https://ncctazjcffmpuniwctkz.supabase.co/storage/v1/object/public/user-uploads/692BC94E-954C-43FD-8752-DA121246AB37.png');
         background-size: contain;
         background-repeat: no-repeat;
@@ -2524,13 +2524,11 @@ document.addEventListener('DOMContentLoaded', function() {
 function openExportModal() {
     const modal = document.getElementById("exportModal");
     const modalContent = document.getElementById("modalContent");
-    
-    // Clear any previous optional student verification data.
-    delete window._printStudentData;
 
     modal.classList.remove("hidden");
     document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
+
     setTimeout(() => {
         modal.style.opacity = "1";
         modalContent.classList.add("modal-active");
@@ -2549,7 +2547,10 @@ function closeExportModal() {
     }, 300);
 }
 
-document.getElementById("exportModal").addEventListener("click", closeExportModal);
+// Close only when the backdrop itself is clicked.
+document.getElementById("exportModal").addEventListener("click", function(event) {
+    if (event.target === this) closeExportModal();
+});
 
 function showToast(message, type = 'success') {
     const toast = document.getElementById("toast");
@@ -2570,10 +2571,8 @@ function showToast(message, type = 'success') {
 
 function printReportWithAutoSave() {
     closeExportModal();
-    const studentName = document.getElementById('student-name')?.value.trim() || 'Student';
-    showToast(`Preparing report for ${studentName}...`, 'loading');
+    showToast("Preparing your report for printing...", "loading");
 
-    // Auto-save the report before printing. Existing student ID metadata is preserved if present.
     if (typeof saveCurrentReport === 'function') {
         saveCurrentReport();
     }
@@ -2587,7 +2586,7 @@ function printReport() {
     if (typeof calculateTotalObtainable === 'function') calculateTotalObtainable();
     if (typeof calculatePercentage === 'function') calculatePercentage();
     
-    // Set document title for PDF filename with student name, class, and ID
+    // Set document title for a clean PDF filename.
     const studentName = document.getElementById('student-name').value.trim() || 'Student';
     const className = 'SS 1';
     const termValue = document.getElementById('termOf').value.trim() || 'Term';
@@ -2595,14 +2594,8 @@ function printReport() {
     const day = now.getDate().toString().padStart(2, '0');
     const month = (now.getMonth() + 1).toString().padStart(2, '0');
     const year = now.getFullYear();
-    const formattedDate = `${day}/${month}/${year}`;
-    
-    // Include student ID in filename if available
-    let filename = `Report Card - ${studentName} - ${className} - ${termValue} - ${formattedDate}`;
-    if (window._printStudentData && window._printStudentData.id) {
-        filename += ` - ${window._printStudentData.id}`;
-    }
-    filename += '.pdf';
+    const formattedDate = `${day}-${month}-${year}`;
+    const filename = `GSA Report Card - ${studentName} - ${className} - ${termValue} - ${formattedDate}.pdf`;
     document.title = filename;
     
     setTimeout(() => {
@@ -2611,8 +2604,6 @@ function printReport() {
         setTimeout(() => {
             document.body.classList.remove('printing');
             showToast("Print completed! Report was auto-saved.", "success");
-            // Clear the print student data after print
-            delete window._printStudentData;
         }, 1000);
     }, 1000);
 }
@@ -3212,14 +3203,7 @@ function saveCurrentReport() {
     let studentClass = '';
     let studentYear = '';
     
-    // First check if we have verified student data from print modal
-    if (window._printStudentData) {
-        studentId = window._printStudentData.id || '';
-        studentClass = window._printStudentData.class || '';
-        studentYear = window._printStudentData.year || '';
-    }
-    
-    // If not, check the hidden input field
+    // Check the optional hidden input field (printing no longer requires verification).
     if (!studentId) {
         const idField = document.getElementById('studentIdInputField');
         if (idField) {

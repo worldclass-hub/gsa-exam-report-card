@@ -3,319 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - Emilia Foremost School</title>
+    <title>About Us - Grace Sunshine Academy</title>
+    <link rel="icon" type="image/png" href="https://ncctazjcffmpuniwctkz.supabase.co/storage/v1/object/public/user-uploads/F76911D2-789D-4E6B-B22F-8107060EE1A6.png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#1e40af',
-                        secondary: '#3b82f6',
-                        accent: '#f59e0b',
+                        primary: '#51276b',
+                        secondary: '#70418a',
+                        accent: '#d6ad55',
+                        deep: '#2b173b',
+                        palegold: '#fbf4e4'
                     },
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                    },
+                    fontFamily: { inter: ['Inter', 'sans-serif'] },
                     animation: {
                         'fade-in': 'fadeIn 0.8s ease-in-out',
                         'slide-up': 'slideUp 0.8s ease-out',
                         'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 3s ease-in-out infinite',
-                        'glow': 'glow 2s ease-in-out infinite alternate',
-                        'bounce-in': 'bounceIn 0.8s ease-out',
-                        'scale-in': 'scaleIn 0.5s ease-out',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite'
                     },
                     keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
-                        },
-                        slideUp: {
-                            '0%': { transform: 'translateY(20px)', opacity: '0' },
-                            '100%': { transform: 'translateY(0)', opacity: '1' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        },
-                        glow: {
-                            '0%': { boxShadow: '0 0 5px rgba(59, 130, 246, 0.5), 0 0 10px rgba(59, 130, 246, 0.3)' },
-                            '100%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.5)' },
-                        },
-                        bounceIn: {
-                            '0%': { transform: 'scale(0.3)', opacity: '0' },
-                            '50%': { transform: 'scale(1.05)' },
-                            '70%': { transform: 'scale(0.9)' },
-                            '100%': { transform: 'scale(1)', opacity: '1' },
-                        },
-                        scaleIn: {
-                            '0%': { transform: 'scale(0)' },
-                            '100%': { transform: 'scale(1)' },
-                        }
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } }
                     }
                 }
             }
         }
     </script>
     <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        .gradient-bg {
-            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
-        }
+        html { scroll-behavior: smooth; }
+        .gradient-bg { background: linear-gradient(135deg, #2b173b 0%, #51276b 58%, #70418a 100%); }
         .gradient-text {
-            background: linear-gradient(90deg, #1e40af, #3b82f6, #f59e0b);
+            background: linear-gradient(90deg, #51276b, #70418a, #c49a42);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 aspect ratio */
-            height: 0;
-            overflow: hidden;
-            border-radius: 12px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-        .grading-scale-item {
-            transition: all 0.3s ease;
-            border-left: 4px solid;
-        }
-        .grading-scale-item:hover {
-            transform: translateX(5px);
-        }
-        .progress-bar {
-            height: 8px;
-            border-radius: 4px;
-            overflow: hidden;
-            background-color: #e5e7eb;
-        }
-        .progress-fill {
-            height: 100%;
-            transition: width 1.5s ease-in-out;
-        }
-        
-        /* New styles for the enhanced demo section */
+        .card-hover { transition: all .3s ease; }
+        .card-hover:hover { transform: translateY(-7px); box-shadow: 0 20px 25px -5px rgba(43,23,59,.14); }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 0 0 12px 12px; }
+        .video-container iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .grading-scale-item { transition: all .3s ease; border-left: 4px solid; }
+        .grading-scale-item:hover { transform: translateX(5px); }
+        .progress-bar { height: 8px; border-radius: 4px; overflow: hidden; background: #e5e7eb; }
+        .progress-fill { height: 100%; transition: width 1.5s ease-in-out; }
         .demo-container {
-            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
-            border-radius: 20px;
-            overflow: hidden;
-            position: relative;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            transition: all 0.4s ease;
+            background: linear-gradient(135deg, #2b173b 0%, #51276b 60%, #70418a 100%);
+            border-radius: 20px; overflow: hidden; position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); transition: all .4s ease;
         }
-        .demo-container:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3);
-        }
-        .demo-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: all 0.3s ease;
-        }
-        .demo-container:hover .demo-overlay {
-            opacity: 1;
-        }
-        .demo-content {
-            position: relative;
-            z-index: 2;
-            padding: 3rem;
-            text-align: center;
-            color: white;
-        }
-        .demo-icon {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
-            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
-        }
-        .demo-title {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-        }
-        .demo-subtitle {
-            font-size: 1.25rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
+        .demo-container:hover { transform: translateY(-5px); box-shadow: 0 30px 60px -12px rgba(43,23,59,.3); }
+        .demo-content { position: relative; z-index: 2; padding: 2.5rem; text-align: center; color: white; }
+        .demo-icon { font-size: 3.5rem; margin-bottom: 1rem; filter: drop-shadow(0 5px 15px rgba(0,0,0,.2)); }
+        .demo-title { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 700; margin-bottom: 1rem; }
+        .demo-subtitle { font-size: 1.05rem; margin-bottom: 1.5rem; opacity: .9; }
         .demo-button {
-            background: white;
-            color: #1e40af;
-            border: none;
-            padding: 0.75rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
+            background: white; color: #51276b; border: 0; padding: .75rem 1.7rem;
+            border-radius: 50px; font-weight: 700; cursor: pointer; transition: all .3s ease;
+            display: inline-flex; align-items: center; gap: .5rem;
         }
-        .demo-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-        .demo-features {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .demo-feature {
-            text-align: center;
-            flex: 1;
-        }
-        .demo-feature-icon {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            opacity: 0.9;
-        }
-        .demo-feature-text {
-            font-size: 0.9rem;
-            opacity: 0.8;
-        }
-        
-        /* Particle animation for background */
-        .particles {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: 1;
-        }
-        .particle {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-            animation: float 6s infinite ease-in-out;
-        }
-        
-        /* Enhanced modal styles */
-        .enhanced-modal {
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
-        }
-        .modal-content {
-            background: white;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-            animation: scaleIn 0.4s ease-out;
+        .demo-button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+        .demo-features { display: flex; justify-content: space-around; gap: 1rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.2); }
+        .demo-feature { text-align: center; flex: 1; }
+        .demo-feature-icon { font-size: 1.4rem; margin-bottom: .5rem; }
+        .demo-feature-text { font-size: .85rem; opacity: .85; }
+        .particles { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+        .particle { position: absolute; background: rgba(255,255,255,.45); border-radius: 50%; animation: float 6s infinite ease-in-out; }
+        .enhanced-modal { background: rgba(20,10,28,.88); backdrop-filter: blur(8px); }
+        .modal-content { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.5); animation: scaleIn .35s ease-out; }
+        @keyframes scaleIn { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @media (max-width: 640px) {
+            .demo-content { padding: 1.5rem 1rem; }
+            .demo-features { flex-wrap: wrap; }
+            .demo-feature { min-width: 28%; }
         }
     </style>
 </head>
-<body class="font-inter bg-gray-50">
+<body class="font-inter bg-gray-50 text-gray-800">
     <!-- Navigation -->
     <nav class="bg-white shadow-md sticky top-0 z-50">
         <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center py-4">
-                <div class="flex items-center">
-                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl mr-3">
-                        E
-                    </div>
-                    <span class="text-xl font-bold text-gray-800">Emilia Foremost School</span>
+            <div class="flex justify-between items-center py-3">
+                <a href="{% url 'general_exam_page' %}" class="flex items-center gap-3 min-w-0">
+                    <img src="https://ncctazjcffmpuniwctkz.supabase.co/storage/v1/object/public/user-uploads/692BC94E-954C-43FD-8752-DA121246AB37.png" alt="Grace Sunshine Academy Logo" class="h-12 w-12 object-contain">
+                    <span class="text-base sm:text-xl font-extrabold text-deep leading-tight">GRACE SUNSHINE ACADEMY</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="{% url 'general_exam_page' %}" class="text-gray-600 hover:text-primary transition-colors">Home</a>
+                    <a href="{% url 'general_exam_page' %}" class="text-gray-600 hover:text-primary transition-colors">Result</a>
+                    <a href="{% url 'staff_broadsheet' %}" class="text-gray-600 hover:text-primary transition-colors">Broadsheet</a>
                 </div>
-                
-                <div class="hidden md:flex space-x-8">
-                    <a href="{% url 'general_exam_page' %}" class="text-gray-600 hover:text-primary transition-colors duration-300">Home</a>
-                    <a href="{% url 'general_exam_page' %}" class="text-gray-600 hover:text-primary transition-colors duration-300">Result</a>
-                    <a href="{% url 'staff_broadsheet' %}" class="text-gray-600 hover:text-primary transition-colors duration-300">Broadsheet</a>
-                </div>
-                
-                <div class="md:hidden">
-                    <button id="mobile-menu-button" class="text-gray-600 hover:text-primary focus:outline-none">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
+                <button id="mobile-menu-button" class="md:hidden text-primary p-2" aria-label="Open navigation menu" aria-expanded="false">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
             </div>
-            
-            <!-- Mobile Menu -->
-            <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-gray-200">
-                <a href="general_page" class="block py-2 text-gray-600 hover:text-primary transition-colors duration-300">Home</a>
-                <a href="general_exam_page" class="block py-2 text-gray-600 hover:text-primary transition-colors duration-300">Result</a>
-                <a href="staff_broadsheet" class="block py-2 text-gray-600 hover:text-primary transition-colors duration-300">Broadsheet</a>
+            <div id="mobile-menu" class="hidden md:hidden py-3 border-t border-gray-200">
+                <a href="{% url 'general_exam_page' %}" class="block py-2 text-gray-600 hover:text-primary">Home</a>
+                <a href="{% url 'general_exam_page' %}" class="block py-2 text-gray-600 hover:text-primary">Result</a>
+                <a href="{% url 'staff_broadsheet' %}" class="block py-2 text-gray-600 hover:text-primary">Broadsheet</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="gradient-bg text-white py-20">
+    <!-- Hero -->
+    <section class="gradient-bg text-white py-20 md:py-24">
         <div class="container mx-auto px-4 text-center">
-            <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">About Emilia Foremost School</h1>
-            <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-10 animate-slide-up">Excellence in Education, Innovation in Assessment</p>
-            <div class="flex justify-center space-x-4 animate-slide-up">
-                <a href="#our-story" class="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300">Our Story</a>
-                <a href="#scoring-system" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors duration-300">Scoring System</a>
+            <p class="text-accent font-bold tracking-widest uppercase mb-4 animate-fade-in">Welcome to GSA</p>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 animate-fade-in">About Grace Sunshine Academy</h1>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-10 text-purple-100 animate-slide-up">Building knowledge, nurturing character and inspiring excellence.</p>
+            <div class="flex flex-wrap justify-center gap-4 animate-slide-up">
+                <a href="#our-story" class="bg-accent text-deep px-6 py-3 rounded-lg font-bold hover:bg-yellow-300 transition-colors">Our School</a>
+                <a href="#scoring-system" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">Grading System</a>
             </div>
         </div>
     </section>
 
-    <!-- Our Story Section -->
+    <!-- Our Story -->
     <section id="our-story" class="py-20 bg-white">
         <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/2 mb-10 md:mb-0 animate-fade-in">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-6 gradient-text">Our Educational Journey</h2>
-                    <p class="text-gray-600 mb-6 text-lg">Emilia Foremost School was established in 2007 with a vision to revolutionize education through innovative assessment methods and result management systems.</p>
-                    <p class="text-gray-600 mb-6 text-lg">We believe that every student deserves a fair, transparent, and comprehensive evaluation system that truly reflects their capabilities and potential.</p>
-                    <div class="grid grid-cols-2 gap-6 mt-8">
-                        <div class="bg-gray-50 p-6 rounded-lg card-hover">
-                            <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white mb-4">
-                                <i class="fas fa-graduation-cap"></i>
-                            </div>
-                            <h3 class="font-bold text-lg mb-2">Academic Excellence</h3>
-                            <p class="text-gray-600">Consistently producing top-performing students across all disciplines.</p>
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 animate-fade-in">
+                    <p class="text-primary font-bold uppercase tracking-widest mb-3">Who We Are</p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-6 gradient-text">Our Educational Journey</h2>
+                    <p class="text-gray-600 mb-6 text-lg">At Grace Sunshine Academy, we believe education should develop the whole child. We are committed to creating a supportive learning environment where learners can build knowledge, discover their abilities and grow in confidence.</p>
+                    <p class="text-gray-600 mb-6 text-lg">Our approach places value on academic development, good character, discipline and the skills students need to make meaningful contributions to their communities.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                        <div class="bg-palegold p-6 rounded-xl card-hover border border-yellow-100">
+                            <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white mb-4"><i class="fas fa-graduation-cap"></i></div>
+                            <h3 class="font-bold text-lg mb-2 text-deep">Academic Growth</h3>
+                            <p class="text-gray-600">Encouraging curiosity, understanding and a lifelong love of learning.</p>
                         </div>
-                        <div class="bg-gray-50 p-6 rounded-lg card-hover">
-                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white mb-4">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <h3 class="font-bold text-lg mb-2">Innovative Assessment</h3>
-                            <p class="text-gray-600">Revolutionary scoring system that accurately measures student performance.</p>
+                        <div class="bg-purple-50 p-6 rounded-xl card-hover border border-purple-100">
+                            <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center text-deep mb-4"><i class="fas fa-lightbulb"></i></div>
+                            <h3 class="font-bold text-lg mb-2 text-deep">Personal Development</h3>
+                            <p class="text-gray-600">Promoting responsibility, confidence, respect and positive values.</p>
                         </div>
                     </div>
                 </div>
-                <div class="md:w-1/2 flex justify-center animate-float">
+                <div class="md:w-1/2 flex justify-center animate-float py-8">
                     <div class="relative">
-                        <div class="w-80 h-80 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white">
-                            <i class="fas fa-school text-8xl"></i>
+                        <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-xl">
+                            <img src="https://ncctazjcffmpuniwctkz.supabase.co/storage/v1/object/public/user-uploads/692BC94E-954C-43FD-8752-DA121246AB37.png" alt="Grace Sunshine Academy" class="w-3/4 h-3/4 object-contain">
                         </div>
-                        <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-lg shadow-lg">
-                            <p class="font-bold text-lg">Since 2007</p>
-                            <p class="text-gray-600">16+ years of excellence</p>
+                        <div class="absolute -bottom-5 -right-3 bg-white border border-yellow-200 p-4 rounded-xl shadow-lg">
+                            <p class="font-extrabold text-lg text-deep">GSA</p>
+                            <p class="text-gray-600 text-sm">Wisdom is the principle thing.</p>
                         </div>
                     </div>
                 </div>
@@ -323,438 +160,251 @@
         </div>
     </section>
 
-    <!-- Stats Section -->
+    <!-- School values -->
     <section class="py-16 bg-gray-100">
         <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
-                <div class="bg-white p-8 rounded-lg shadow-md card-hover">
-                    <div class="text-4xl font-bold text-primary mb-2">15,000+</div>
-                    <div class="text-gray-600">Students Assessed</div>
+            <div class="text-center mb-12">
+                <p class="text-primary font-bold uppercase tracking-widest mb-3">What Guides Us</p>
+                <h2 class="text-3xl md:text-4xl font-extrabold gradient-text">Our Core Values</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-7 rounded-xl shadow-sm text-center card-hover">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-purple-100 text-primary flex items-center justify-center text-2xl mb-4"><i class="fas fa-book-open"></i></div>
+                    <h3 class="font-bold text-lg mb-2">Wisdom</h3><p class="text-gray-600">Pursuing knowledge and making thoughtful choices.</p>
                 </div>
-                <div class="bg-white p-8 rounded-lg shadow-md card-hover">
-                    <div class="text-4xl font-bold text-primary mb-2">98%</div>
-                    <div class="text-gray-600">Accuracy Rate</div>
+                <div class="bg-white p-7 rounded-xl shadow-sm text-center card-hover">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-palegold text-yellow-700 flex items-center justify-center text-2xl mb-4"><i class="fas fa-star"></i></div>
+                    <h3 class="font-bold text-lg mb-2">Excellence</h3><p class="text-gray-600">Giving our best and continually improving.</p>
                 </div>
-                <div class="bg-white p-8 rounded-lg shadow-md card-hover">
-                    <div class="text-4xl font-bold text-primary mb-2">500+</div>
-                    <div class="text-gray-600">Schools Partnered</div>
+                <div class="bg-white p-7 rounded-xl shadow-sm text-center card-hover">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-purple-100 text-primary flex items-center justify-center text-2xl mb-4"><i class="fas fa-handshake"></i></div>
+                    <h3 class="font-bold text-lg mb-2">Integrity</h3><p class="text-gray-600">Acting with honesty, fairness and responsibility.</p>
                 </div>
-                <div class="bg-white p-8 rounded-lg shadow-md card-hover">
-                    <div class="text-4xl font-bold text-primary mb-2">16</div>
-                    <div class="text-gray-600">Years of Excellence</div>
+                <div class="bg-white p-7 rounded-xl shadow-sm text-center card-hover">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-palegold text-yellow-700 flex items-center justify-center text-2xl mb-4"><i class="fas fa-heart"></i></div>
+                    <h3 class="font-bold text-lg mb-2">Respect</h3><p class="text-gray-600">Valuing others and building a caring community.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Scoring System Section -->
+    <!-- Grading system -->
     <section id="scoring-system" class="py-20 bg-white">
         <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Our Revolutionary Scoring System</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto text-lg">We've developed a comprehensive assessment framework that accurately evaluates student performance across multiple dimensions.</p>
+            <div class="text-center mb-14">
+                <p class="text-primary font-bold uppercase tracking-widest mb-3">Assessment</p>
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4 gradient-text">Our Grading System</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">A clear grading framework helps students and parents understand academic performance and identify areas for further growth.</p>
             </div>
-            
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/2 mb-10 md:mb-0">
+            <div class="flex flex-col lg:flex-row items-start gap-10">
+                <div class="lg:w-1/2 w-full">
                     <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
-                        <h3 class="text-2xl font-bold mb-6 text-center">Grading Scale Visualization</h3>
-                        
-                        <!-- Interactive Grading Scale - CORRECTED -->
+                        <h3 class="text-2xl font-bold mb-6 text-center text-deep">Grading Scale</h3>
                         <div class="space-y-4 mb-8">
-                            <div class="grading-scale-item bg-green-50 border-green-500 p-4 rounded-r-lg">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="font-bold text-green-700">Excellent (A)</span>
-                                    <span class="text-green-600 font-semibold">70 - 100%</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill bg-green-500" style="width: 85%"></div>
-                                </div>
-                            </div>
-                            
-                            <div class="grading-scale-item bg-blue-50 border-blue-500 p-4 rounded-r-lg">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="font-bold text-blue-700">Very Good (B)</span>
-                                    <span class="text-blue-600 font-semibold">60 - 69%</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill bg-blue-500" style="width: 65%"></div>
-                                </div>
-                            </div>
-                            
-                            <div class="grading-scale-item bg-yellow-50 border-yellow-500 p-4 rounded-r-lg">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="font-bold text-yellow-700">Good (C)</span>
-                                    <span class="text-yellow-600 font-semibold">50 - 59%</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill bg-yellow-500" style="width: 55%"></div>
-                                </div>
-                            </div>
-                            
-                            <div class="grading-scale-item bg-orange-50 border-orange-500 p-4 rounded-r-lg">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="font-bold text-orange-700">Fair (D)</span>
-                                    <span class="text-orange-600 font-semibold">45 - 49%</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill bg-orange-500" style="width: 47%"></div>
-                                </div>
-                            </div>
-                            
-                            <div class="grading-scale-item bg-purple-50 border-purple-500 p-4 rounded-r-lg">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="font-bold text-purple-700">Fair (E)</span>
-                                    <span class="text-purple-600 font-semibold">40 - 44%</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill bg-purple-500" style="width: 42%"></div>
-                                </div>
-                            </div>
-                            
-                            <div class="grading-scale-item bg-red-50 border-red-500 p-4 rounded-r-lg">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="font-bold text-red-700">Poor (F)</span>
-                                    <span class="text-red-600 font-semibold">0 - 39%</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill bg-red-500" style="width: 20%"></div>
-                                </div>
-                            </div>
+                            <div class="grading-scale-item bg-green-50 border-green-500 p-4 rounded-r-lg"><div class="flex justify-between items-center mb-2"><span class="font-bold text-green-700">Excellent (A)</span><span class="text-green-600 font-semibold">70–100%</span></div><div class="progress-bar"><div class="progress-fill bg-green-500" style="width:85%"></div></div></div>
+                            <div class="grading-scale-item bg-blue-50 border-blue-500 p-4 rounded-r-lg"><div class="flex justify-between items-center mb-2"><span class="font-bold text-blue-700">Very Good (B)</span><span class="text-blue-600 font-semibold">60–69%</span></div><div class="progress-bar"><div class="progress-fill bg-blue-500" style="width:65%"></div></div></div>
+                            <div class="grading-scale-item bg-yellow-50 border-yellow-500 p-4 rounded-r-lg"><div class="flex justify-between items-center mb-2"><span class="font-bold text-yellow-700">Good (C)</span><span class="text-yellow-700 font-semibold">50–59%</span></div><div class="progress-bar"><div class="progress-fill bg-yellow-500" style="width:55%"></div></div></div>
+                            <div class="grading-scale-item bg-orange-50 border-orange-500 p-4 rounded-r-lg"><div class="flex justify-between items-center mb-2"><span class="font-bold text-orange-700">Fair (D)</span><span class="text-orange-600 font-semibold">45–49%</span></div><div class="progress-bar"><div class="progress-fill bg-orange-500" style="width:47%"></div></div></div>
+                            <div class="grading-scale-item bg-purple-50 border-purple-500 p-4 rounded-r-lg"><div class="flex justify-between items-center mb-2"><span class="font-bold text-purple-700">Fair (E)</span><span class="text-purple-600 font-semibold">40–44%</span></div><div class="progress-bar"><div class="progress-fill bg-purple-500" style="width:42%"></div></div></div>
+                            <div class="grading-scale-item bg-red-50 border-red-500 p-4 rounded-r-lg"><div class="flex justify-between items-center mb-2"><span class="font-bold text-red-700">Poor (F)</span><span class="text-red-600 font-semibold">0–39%</span></div><div class="progress-bar"><div class="progress-fill bg-red-500" style="width:20%"></div></div></div>
                         </div>
-                        
-                        <!-- Enhanced Demo Section -->
-                        <div class="demo-container cursor-pointer" id="demo-video-trigger">
+
+                        <div class="demo-container cursor-pointer" id="demo-video-trigger" role="button" tabindex="0" aria-label="Launch grading system video demo">
                             <div class="particles" id="particles-container"></div>
                             <div class="demo-content">
-                                <div class="demo-icon animate-float">
-                                    <i class="fas fa-play-circle"></i>
-                                </div>
-                                <h3 class="demo-title">Experience Our Revolutionary Scoring System</h3>
-                                <p class="demo-subtitle">Watch how our cutting-edge assessment framework transforms student evaluation</p>
-                                <button class="demo-button animate-pulse-slow">
-                                    <i class="fas fa-play"></i>
-                                    Launch Interactive Demo
-                                </button>
+                                <div class="demo-icon animate-float"><i class="fas fa-play-circle"></i></div>
+                                <h3 class="demo-title">Explore the Grading System</h3>
+                                <p class="demo-subtitle">Watch an overview of how student results are assessed and presented.</p>
+                                <button type="button" class="demo-button animate-pulse-slow"><i class="fas fa-play"></i> Watch Demo</button>
                                 <div class="demo-features">
-                                    <div class="demo-feature">
-                                        <div class="demo-feature-icon">
-                                            <i class="fas fa-chart-line"></i>
-                                        </div>
-                                        <div class="demo-feature-text">Performance Analytics</div>
-                                    </div>
-                                    <div class="demo-feature">
-                                        <div class="demo-feature-icon">
-                                            <i class="fas fa-bullseye"></i>
-                                        </div>
-                                        <div class="demo-feature-text">Precision Scoring</div>
-                                    </div>
-                                    <div class="demo-feature">
-                                        <div class="demo-feature-icon">
-                                            <i class="fas fa-rocket"></i>
-                                        </div>
-                                        <div class="demo-feature-text">Future-Ready Assessment</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="demo-overlay">
-                                <div class="text-white text-center">
-                                    <i class="fas fa-expand-arrows-alt text-4xl mb-4"></i>
-                                    <p class="text-xl font-semibold">Click to explore</p>
+                                    <div class="demo-feature"><div class="demo-feature-icon"><i class="fas fa-chart-line"></i></div><div class="demo-feature-text">Performance Review</div></div>
+                                    <div class="demo-feature"><div class="demo-feature-icon"><i class="fas fa-bullseye"></i></div><div class="demo-feature-text">Clear Grading</div></div>
+                                    <div class="demo-feature"><div class="demo-feature-icon"><i class="fas fa-file-alt"></i></div><div class="demo-feature-text">Result Reports</div></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                
-                <div class="md:w-1/2 md:pl-12">
-                    <h3 class="text-2xl font-bold mb-6">Transparent & Fair Evaluation</h3>
-                    <p class="text-gray-600 mb-6">Our scoring system is designed to provide a clear, objective measure of student performance while encouraging continuous improvement.</p>
-                    
+                <div class="lg:w-1/2 w-full lg:pt-2">
+                    <h3 class="text-2xl font-bold mb-5 text-deep">Clear and Meaningful Assessment</h3>
+                    <p class="text-gray-600 mb-7">Assessment helps communicate each learner's progress. The grading scale displayed here follows the grade boundaries used in this result portal.</p>
                     <div class="space-y-6">
-                        <div class="flex items-start">
-                            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-4 flex-shrink-0">
-                                <i class="fas fa-check"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-lg mb-1">Comprehensive Assessment</h4>
-                                <p class="text-gray-600">Evaluating knowledge, application, and critical thinking skills.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-start">
-                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4 flex-shrink-0">
-                                <i class="fas fa-chart-bar"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-lg mb-1">Performance Analytics</h4>
-                                <p class="text-gray-600">Detailed insights into strengths and areas for improvement.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-start">
-                            <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 mr-4 flex-shrink-0">
-                                <i class="fas fa-award"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-lg mb-1">Recognition of Excellence</h4>
-                                <p class="text-gray-600">Celebrating outstanding achievements across all performance levels.</p>
-                            </div>
-                        </div>
+                        <div class="flex items-start"><div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 mr-4 flex-shrink-0"><i class="fas fa-check"></i></div><div><h4 class="font-bold text-lg mb-1">Consistent Grading</h4><p class="text-gray-600">A consistent scale makes it easier to interpret scores across subjects.</p></div></div>
+                        <div class="flex items-start"><div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-primary mr-4 flex-shrink-0"><i class="fas fa-chart-bar"></i></div><div><h4 class="font-bold text-lg mb-1">Progress Monitoring</h4><p class="text-gray-600">Results can help identify strengths and topics that may need more attention.</p></div></div>
+                        <div class="flex items-start"><div class="w-10 h-10 rounded-full bg-palegold flex items-center justify-center text-yellow-700 mr-4 flex-shrink-0"><i class="fas fa-award"></i></div><div><h4 class="font-bold text-lg mb-1">Encouraging Improvement</h4><p class="text-gray-600">Constructive feedback supports learners as they work towards their goals.</p></div></div>
                     </div>
-                    
-                    <!-- Interactive Demo Button -->
-                    <div class="mt-8 p-6 bg-gray-50 rounded-lg border border-gray-200">
-                        <h4 class="font-bold text-lg mb-3">Try Our Interactive Demo</h4>
-                        <p class="text-gray-600 mb-4">Enter a score to see how it's categorized:</p>
+                    <div class="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
+                        <h4 class="font-bold text-lg mb-2 text-deep">Try the Grading Calculator</h4>
+                        <p class="text-gray-600 mb-4">Enter a score to see its corresponding grade.</p>
                         <div class="flex">
-                            <input type="number" id="score-input" min="0" max="100" placeholder="Enter score (0-100)" class="flex-grow px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary">
-                            <button id="check-score" class="bg-primary text-white px-4 py-2 rounded-r-lg hover:bg-blue-700 transition-colors">Check</button>
+                            <input type="number" id="score-input" min="0" max="100" step="1" inputmode="numeric" placeholder="Enter score (0–100)" class="min-w-0 flex-grow px-4 py-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <button type="button" id="check-score" class="bg-primary text-white px-5 py-3 rounded-r-lg hover:bg-deep transition-colors font-semibold">Check</button>
                         </div>
-                        <div id="score-result" class="mt-3 p-3 rounded-lg text-center font-semibold hidden"></div>
+                        <div id="score-result" class="mt-3 p-3 rounded-lg text-center font-semibold hidden" aria-live="polite"></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Team Section -->
+    <!-- Commitment -->
     <section class="py-20 bg-gray-100">
         <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Our Leadership Team</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto text-lg">The visionary educators and administrators behind our innovative assessment systems.</p>
+            <div class="text-center mb-12">
+                <p class="text-primary font-bold uppercase tracking-widest mb-3">Our Promise</p>
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4 gradient-text">Growing Together</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">A strong school community is built through partnership, encouragement and a shared commitment to learning.</p>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover">
-                    <div class="h-48 bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
-                        <i class="fas fa-user-tie text-white text-6xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Dr. Michael Johnson</h3>
-                        <p class="text-gray-600 mb-4">Head of Academics</p>
-                        <p class="text-gray-600">Leading our academic excellence initiatives with 20+ years of experience.</p>
-                    </div>
-                </div>
-                
-                <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover">
-                    <div class="h-48 bg-gradient-to-r from-secondary to-accent flex items-center justify-center">
-                        <i class="fas fa-user-graduate text-white text-6xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Prof. Sarah Williams</h3>
-                        <p class="text-gray-600 mb-4">Director of Assessment</p>
-                        <p class="text-gray-600">Pioneer of our revolutionary scoring and evaluation methodologies.</p>
-                    </div>
-                </div>
-                
-                <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover">
-                    <div class="h-48 bg-gradient-to-r from-accent to-primary flex items-center justify-center">
-                        <i class="fas fa-chalkboard-teacher text-white text-6xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Mr. David Chen</h3>
-                        <p class="text-gray-600 mb-4">Technology Director</p>
-                        <p class="text-gray-600">Architect of our cutting-edge result management and broadsheet systems.</p>
-                    </div>
-                </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <div class="bg-white rounded-xl p-8 shadow-sm card-hover text-center"><div class="w-16 h-16 mx-auto rounded-full bg-purple-100 text-primary flex items-center justify-center text-2xl mb-5"><i class="fas fa-chalkboard-teacher"></i></div><h3 class="text-xl font-bold mb-3">Dedicated Teaching</h3><p class="text-gray-600">Supporting learners through guidance, encouragement and purposeful teaching.</p></div>
+                <div class="bg-white rounded-xl p-8 shadow-sm card-hover text-center"><div class="w-16 h-16 mx-auto rounded-full bg-palegold text-yellow-700 flex items-center justify-center text-2xl mb-5"><i class="fas fa-users"></i></div><h3 class="text-xl font-bold mb-3">Family Partnership</h3><p class="text-gray-600">Recognising the important role families play in every learner's development.</p></div>
+                <div class="bg-white rounded-xl p-8 shadow-sm card-hover text-center"><div class="w-16 h-16 mx-auto rounded-full bg-purple-100 text-primary flex items-center justify-center text-2xl mb-5"><i class="fas fa-seedling"></i></div><h3 class="text-xl font-bold mb-3">Future Readiness</h3><p class="text-gray-600">Helping students develop the knowledge, values and confidence to move forward.</p></div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
+    <!-- Call to action -->
     <section class="py-16 gradient-bg text-white">
         <div class="container mx-auto px-4 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6">Experience Educational Excellence</h2>
-            <p class="text-xl max-w-2xl mx-auto mb-8">Join thousands of educators and students who trust our assessment systems.</p>
-            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4">
-                <a href="{% url 'general_exam_page' %}" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300">Make Results</a>
-                <a href="{% url 'staff_broadsheet' %}" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors duration-300">Generate Broadsheet</a>
+            <p class="text-accent font-bold uppercase tracking-widest mb-3">Grace Sunshine Academy</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Wisdom Is the Principle Thing.</h2>
+            <p class="text-xl max-w-2xl mx-auto mb-8 text-purple-100">Explore the result portal and access the academic information made available by the school.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="{% url 'general_exam_page' %}" class="bg-accent text-deep px-8 py-3 rounded-lg font-bold hover:bg-yellow-300 transition-colors">Check Results</a>
+                <a href="{% url 'staff_broadsheet' %}" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">View Broadsheet</a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-8">
+    <footer class="bg-deep text-white py-9">
         <div class="container mx-auto px-4 text-center">
-            <h2 class="text-2xl font-bold">Emilia Foremost School</h2>
-            <p class="mt-2 text-gray-400">Excellence in Education Since 2007</p>
+            <img src="https://ncctazjcffmpuniwctkz.supabase.co/storage/v1/object/public/user-uploads/692BC94E-954C-43FD-8752-DA121246AB37.png" alt="Grace Sunshine Academy Logo" class="h-16 w-16 object-contain mx-auto mb-3">
+            <h2 class="text-xl sm:text-2xl font-extrabold">GRACE SUNSHINE ACADEMY</h2>
+            <p class="mt-2 text-purple-200">WISDOM IS THE PRINCIPLE THING.</p>
         </div>
     </footer>
 
-    <!-- Enhanced Video Modal -->
-    <div id="video-modal" class="fixed inset-0 enhanced-modal flex items-center justify-center z-50 hidden">
-        <div class="modal-content w-11/12 max-w-4xl">
-            <div class="flex justify-between items-center p-6 border-b bg-gradient-to-r from-primary to-secondary text-white">
-                <h3 class="text-2xl font-bold">Interactive Scoring System Demo</h3>
-                <button id="close-modal" class="text-white hover:text-gray-200 transition-colors">
-                    <i class="fas fa-times text-2xl"></i>
-                </button>
+    <!-- Video modal -->
+    <div id="video-modal" class="fixed inset-0 enhanced-modal flex items-center justify-center z-50 hidden p-3" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content w-full max-w-4xl">
+            <div class="flex justify-between items-center gap-4 p-5 sm:p-6 border-b gradient-bg text-white">
+                <h3 id="modal-title" class="text-lg sm:text-2xl font-bold">Grading System Video</h3>
+                <button type="button" id="close-modal" class="text-white hover:text-yellow-200 transition-colors p-1" aria-label="Close video"><i class="fas fa-times text-2xl"></i></button>
             </div>
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/md3zBhjgI-w" title="Grading System Explanation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe id="demo-iframe" data-src="https://www.youtube.com/embed/md3zBhjgI-w" title="Grading System Explanation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="p-6 bg-gray-50 border-t">
-                <p class="text-gray-600 text-center">Our comprehensive assessment framework provides accurate, transparent evaluation of student performance across multiple dimensions.</p>
-            </div>
+            <div class="p-5 sm:p-6 bg-gray-50 border-t"><p class="text-gray-600 text-center">An overview of the grading and result presentation process.</p></div>
         </div>
     </div>
 
     <script>
-        // Mobile menu toggle
-        document.getElementById('mobile-menu-button').addEventListener('click', function() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+        // Mobile navigation
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            const isOpening = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuButton.setAttribute('aria-expanded', String(isOpening));
+            mobileMenuButton.innerHTML = isOpening ? '<i class="fas fa-times text-xl"></i>' : '<i class="fas fa-bars text-xl"></i>';
         });
 
-        // Video modal functionality
+        // Video modal: load the video only when opened and stop it when closed.
         const videoModal = document.getElementById('video-modal');
         const demoVideoTrigger = document.getElementById('demo-video-trigger');
-        const closeModal = document.getElementById('close-modal');
+        const closeModalButton = document.getElementById('close-modal');
+        const demoIframe = document.getElementById('demo-iframe');
 
-        demoVideoTrigger.addEventListener('click', function() {
+        function openVideoModal() {
             videoModal.classList.remove('hidden');
-        });
-
-        closeModal.addEventListener('click', function() {
+            if (!demoIframe.src) demoIframe.src = demoIframe.dataset.src + '?autoplay=1';
+            closeModalButton.focus();
+        }
+        function closeVideoModal() {
             videoModal.classList.add('hidden');
+            demoIframe.src = '';
+            demoVideoTrigger.focus();
+        }
+        demoVideoTrigger.addEventListener('click', openVideoModal);
+        demoVideoTrigger.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openVideoModal(); }
+        });
+        closeModalButton.addEventListener('click', closeVideoModal);
+        videoModal.addEventListener('click', event => { if (event.target === videoModal) closeVideoModal(); });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !videoModal.classList.contains('hidden')) closeVideoModal();
         });
 
-        // Close modal when clicking outside the video
-        videoModal.addEventListener('click', function(e) {
-            if (e.target === videoModal) {
-                videoModal.classList.add('hidden');
-            }
-        });
-
-        // Create particle animation
+        // Decorative particles
         function createParticles() {
             const container = document.getElementById('particles-container');
-            const particleCount = 15;
-            
-            for (let i = 0; i < particleCount; i++) {
+            for (let i = 0; i < 15; i++) {
                 const particle = document.createElement('div');
-                particle.classList.add('particle');
-                
-                // Random properties
+                particle.className = 'particle';
                 const size = Math.random() * 6 + 2;
-                const posX = Math.random() * 100;
-                const posY = Math.random() * 100;
-                const delay = Math.random() * 5;
-                const duration = Math.random() * 10 + 10;
-                
                 particle.style.width = `${size}px`;
                 particle.style.height = `${size}px`;
-                particle.style.left = `${posX}%`;
-                particle.style.top = `${posY}%`;
-                particle.style.animationDelay = `${delay}s`;
-                particle.style.animationDuration = `${duration}s`;
-                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
                 container.appendChild(particle);
             }
         }
 
-        // Interactive scoring demo - CORRECTED with accurate grading system
-        document.getElementById('check-score').addEventListener('click', function() {
+        // Grade calculator: boundaries match the displayed grading scale.
+        document.getElementById('check-score').addEventListener('click', () => {
             const scoreInput = document.getElementById('score-input');
             const scoreResult = document.getElementById('score-result');
-            const score = parseInt(scoreInput.value);
-            
-            if (isNaN(score) || score < 0 || score > 100) {
-                scoreResult.textContent = "Please enter a valid score between 0 and 100";
-                scoreResult.className = "mt-3 p-3 rounded-lg text-center font-semibold bg-red-100 text-red-700";
+            const score = Number(scoreInput.value);
+            if (scoreInput.value.trim() === '' || !Number.isFinite(score) || score < 0 || score > 100) {
+                scoreResult.textContent = 'Please enter a valid score between 0 and 100.';
+                scoreResult.className = 'mt-3 p-3 rounded-lg text-center font-semibold bg-red-100 text-red-700';
                 scoreResult.classList.remove('hidden');
                 return;
             }
-            
-            let grade, color, description;
-            
-            // CORRECTED grading system
-            if (score >= 70) {
-                grade = "A";
-                description = "EXCELLENT";
-                color = "bg-green-100 text-green-700";
-            } else if (score >= 60) {
-                grade = "B";
-                description = "VERY GOOD";
-                color = "bg-blue-100 text-blue-700";
-            } else if (score >= 50) {
-                grade = "C";
-                description = "GOOD";
-                color = "bg-yellow-100 text-yellow-700";
-            } else if (score >= 45) {
-                grade = "D";
-                description = "FAIR";
-                color = "bg-orange-100 text-orange-700";
-            } else if (score >= 40) {
-                grade = "E";
-                description = "FAIR";
-                color = "bg-purple-100 text-purple-700";
-            } else {
-                grade = "F";
-                description = "POOR";
-                color = "bg-red-100 text-red-700";
-            }
-            
-            scoreResult.textContent = `Score: ${score}% - Grade: ${grade} (${description})`;
+            let grade, description, color;
+            if (score >= 70) { grade = 'A'; description = 'EXCELLENT'; color = 'bg-green-100 text-green-700'; }
+            else if (score >= 60) { grade = 'B'; description = 'VERY GOOD'; color = 'bg-blue-100 text-blue-700'; }
+            else if (score >= 50) { grade = 'C'; description = 'GOOD'; color = 'bg-yellow-100 text-yellow-700'; }
+            else if (score >= 45) { grade = 'D'; description = 'FAIR'; color = 'bg-orange-100 text-orange-700'; }
+            else if (score >= 40) { grade = 'E'; description = 'FAIR'; color = 'bg-purple-100 text-purple-700'; }
+            else { grade = 'F'; description = 'POOR'; color = 'bg-red-100 text-red-700'; }
+            scoreResult.textContent = `Score: ${score}% — Grade: ${grade} (${description})`;
             scoreResult.className = `mt-3 p-3 rounded-lg text-center font-semibold ${color}`;
             scoreResult.classList.remove('hidden');
         });
-
-        // Animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-fade-in');
-                }
-            });
-        }, observerOptions);
-
-        // Observe elements for animation
-        document.querySelectorAll('.card-hover').forEach((el) => {
-            observer.observe(el);
+        document.getElementById('score-input').addEventListener('keydown', event => {
+            if (event.key === 'Enter') document.getElementById('check-score').click();
         });
 
-        // Add floating animation to stats on hover
-        document.querySelectorAll('.card-hover').forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-10px)';
-            });
-            
-            card.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0)';
-            });
-        });
+        // Reveal cards and animate grading bars when they enter the viewport.
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.card-hover').forEach(element => observer.observe(element));
 
-        // Animate progress bars on scroll
-        const progressObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const progressFill = entry.target.querySelector('.progress-fill');
-                    const currentWidth = progressFill.style.width;
-                    progressFill.style.width = '0%';
-                    
-                    setTimeout(() => {
-                        progressFill.style.width = currentWidth;
-                    }, 300);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        document.querySelectorAll('.grading-scale-item').forEach(item => {
-            progressObserver.observe(item);
-        });
-
-        // Initialize particles when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            createParticles();
-        });
+            const progressObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const fill = entry.target.querySelector('.progress-fill');
+                        const targetWidth = fill.style.width;
+                        fill.style.width = '0%';
+                        requestAnimationFrame(() => setTimeout(() => { fill.style.width = targetWidth; }, 150));
+                        progressObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('.grading-scale-item').forEach(item => progressObserver.observe(item));
+        }
+        createParticles();
     </script>
 </body>
 </html>
